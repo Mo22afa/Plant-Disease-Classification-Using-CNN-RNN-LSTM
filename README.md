@@ -51,6 +51,10 @@ Stratified split: 44,358 training, 5,545 validation and 5,545 test images. Image
 
 Curves use the recorded epoch-end metrics. Checkpoints are selected by validation loss. BiRNN epochs 36–37 are missing from the parsed logs and are not interpolated.
 
+## Experimental workflow
+
+![Experimental workflow from dataset loading to model evaluation](assets/workflow.svg)
+
 ## Convolution-free architecture
 
 ![Visual architecture of the residual bidirectional RNN](assets/architecture.svg)

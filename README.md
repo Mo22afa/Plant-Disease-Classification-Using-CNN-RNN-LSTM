@@ -23,6 +23,12 @@ This project compares three approaches: CNN + SimpleRNN, CNN + LSTM, and a deep 
 
 A comparative study of convolutional and recurrent neural networks for classifying plant diseases from RGB images using TensorFlow and Keras.
 
+## Dataset
+
+[Plant Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease): 55,448 images, 39 classes, including healthy plants and background images.
+
+Stratified split: 44,358 training, 5,545 validation and 5,545 test images. Images are resized to 128 × 128 and normalized to [0, 1].
+
 ## Experimental results
 
 ![Comparison of held-out test accuracy and macro F1](assets/performance.svg)
@@ -44,12 +50,6 @@ A comparative study of convolutional and recurrent neural networks for classifyi
 | Residual BiRNN | 39 | 97.66% | 0.0781 |
 
 Curves use the recorded epoch-end metrics. Checkpoints are selected by validation loss. BiRNN epochs 36–37 are missing from the parsed logs and are not interpolated.
-
-## Dataset
-
-[Plant Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease): 55,448 images, 39 classes, including healthy plants and background images.
-
-Stratified split: 44,358 training, 5,545 validation and 5,545 test images. Images are resized to 128 × 128 and normalized to [0, 1].
 
 ## Convolution-free architecture
 

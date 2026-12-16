@@ -1,83 +1,65 @@
-<div align="center">
-
-# Beyond Convolutions
-### Plant Disease Classification with CNNs, LSTMs & Deep Bidirectional RNNs
-
-![Research overview](assets/banner.svg)
+# Plant Disease Classification | CNN, RNN & LSTM
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
 ![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
 
-**55,448 images · 39 classes · 3 architectures · 99.12% best test accuracy**
+An image classification project comparing convolutional and recurrent neural networks, including a custom deep bidirectional RNN that classifies images without convolutional layers.
 
-[Notebook](Git%2Ccnn%2Crnn.ipynb) · [Dataset](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease) · [Results](#experimental-results) · [Architecture](#convolution-free-architecture)
+[View notebook](Git%2Ccnn%2Crnn.ipynb) · [Dataset](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease)
 
-</div>
+| Best test accuracy | Convolution-free accuracy | Dataset size | Classes |
+| :---: | :---: | :---: | :---: |
+| **99.12%** | **97.35%** | **55,448** | **39** |
 
-## Research motivation
+## Technical highlights
 
-**Can recurrent neural networks learn discriminative visual representations without convolutional layers?**
+- Designed and evaluated three deep learning architectures: CNN + SimpleRNN, CNN + LSTM, and an eight-layer residual BiRNN.
+- Implemented convolution-free visual feature extraction using learned image patch embeddings, bidirectional recurrence, residual connections, layer normalization and dropout.
+- Evaluated models on a held-out stratified test set using accuracy, macro precision, recall, F1 and loss.
+- Selected checkpoints using validation loss and analyzed learning curves.
 
-This comparative study investigates three approaches to RGB plant disease classification using TensorFlow and Keras:
+## Model performance
 
-| Architecture | Research role |
-|---|---|
-| CNN + SimpleRNN | Hybrid recurrent baseline |
-| CNN + LSTM | Gated recurrent hybrid |
-| Residual 8-layer BiRNN | Convolution-free image patch classifier |
+![Test accuracy and macro F1 comparison](assets/performance.svg)
 
-The central experiment replaces convolutional feature extraction with learned patch embeddings and deep bidirectional recurrence.
-
-## Experimental results
-
-![Held-out test accuracy and macro F1](assets/performance.svg)
-
-| Model | Test accuracy | Macro precision | Macro recall | Macro F1 | Test loss |
+| Architecture | Test accuracy | Macro F1 | Macro precision | Macro recall | Test loss |
 |---|---:|---:|---:|---:|---:|
-| CNN + SimpleRNN | 94.66% | 93.18% | 92.43% | 92.67% | 0.1824 |
-| **CNN + LSTM** | **99.12%** | **98.57%** | **98.75%** | **98.65%** | **0.0315** |
-| Residual 8-layer BiRNN (no CNN) | 97.35% | 96.63% | 96.41% | 96.48% | 0.0985 |
+| CNN + SimpleRNN | 94.66% | 92.67% | 93.18% | 92.43% | 0.1824 |
+| **CNN + LSTM** | **99.12%** | **98.65%** | **98.57%** | **98.75%** | **0.0315** |
+| Residual BiRNN (no CNN) | 97.35% | 96.48% | 96.63% | 96.41% | 0.0985 |
 
-**Key observations**
+The convolution-free model outperformed the CNN + SimpleRNN baseline by **2.69 percentage points**, while CNN + LSTM improved on the same baseline by **4.46 percentage points**.
 
-- CNN + LSTM leads both test accuracy and macro F1, improving accuracy by **4.46 percentage points** over CNN + SimpleRNN.
-- The convolution-free BiRNN achieves **97.35%** test accuracy, exceeding CNN + SimpleRNN by **2.69 percentage points**.
-- These results support the feasibility of recurrent-only visual classification on this dataset, not general superiority over CNNs.
+## Custom architecture — Residual BiRNN
 
-## Convolution-free architecture
-
-![Residual bidirectional recurrent architecture](assets/architecture.svg)
-
-Instead of a convolutional backbone, the model represents the image as a sequence of patches and processes them with eight residual bidirectional SimpleRNN blocks. Learned patch embeddings, layer normalization, dropout and residual connections support deep recurrent feature extraction.
+![Convolution-free model architecture](assets/architecture.svg)
 
 ```mermaid
-flowchart TD
-    A["RGB image · 128 × 128 × 3"] --> B["64 patches · 16 × 16 × 3"]
-    B --> C["Learned dense embedding · 64 × 256"]
-    C --> D["8 residual bidirectional SimpleRNN blocks"]
-    D --> E["Global average + max pooling"]
-    E --> F["Dense classifier · Softmax · 39 classes"]
+flowchart LR
+    A["128 × 128 RGB"] --> B["64 image patches"]
+    B --> C["Dense embedding"]
+    C --> D["8 residual BiRNN blocks"]
+    D --> E["Global avg + max pooling"]
+    E --> F["39-class softmax"]
 ```
 
-## Dataset & experimental protocol
+Each 16 × 16 × 3 patch is projected into a 256-dimensional embedding. Eight residual bidirectional SimpleRNN blocks process the resulting sequence before global pooling and classification.
 
-[Plant Disease Dataset — Kaggle](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease)
+## Dataset & workflow
 
-The dataset contains diseased plants, healthy plants and background images. RGB inputs are resized to 128 × 128 and normalized to [0, 1].
+The dataset includes healthy plants, diseased plants and background images. RGB inputs are resized to 128 × 128 and normalized to [0, 1].
 
-| Stratified partition | Images |
-|---|---:|
-| Training | 44,358 |
-| Validation | 5,545 |
-| Test | 5,545 |
-| **Total** | **55,448** |
+| Training | Validation | Test |
+|---:|---:|---:|
+| 44,358 | 5,545 | 5,545 |
 
 ![Experimental workflow](assets/workflow.svg)
 
-## Training dynamics
+<details>
+<summary><b>Training curves and checkpoint metrics</b></summary>
 
-![Training and validation learning curves](assets/learning-curves.svg)
+![Training and validation curves](assets/learning-curves.svg)
 
 | Model | Selected epoch | Validation accuracy | Validation loss |
 |---|---:|---:|---:|
@@ -85,30 +67,27 @@ The dataset contains diseased plants, healthy plants and background images. RGB 
 | CNN + LSTM | 24 | 99.13% | 0.0303 |
 | Residual BiRNN | 39 | 97.66% | 0.0781 |
 
-Checkpoints are selected by validation loss. Curves use recorded epoch-end metrics; missing BiRNN epochs 36–37 are not interpolated.
+Curves use recorded epoch-end metrics. Checkpoints are selected by validation loss; missing BiRNN epochs 36–37 are not interpolated.
 
-## Reproducibility
+</details>
 
-1. Open [the experiment notebook](Git%2Ccnn%2Crnn.ipynb) in Kaggle.
-2. Attach the linked dataset, enable a GPU accelerator and verify the dataset path.
-3. Run the cells in order. Checkpoints are saved in `/kaggle/working/`.
+## Run the project
 
-The notebook contains training curves, test reports and example predictions. Dataset images and model checkpoints are not bundled.
+1. Open [the notebook](Git%2Ccnn%2Crnn.ipynb) in Kaggle.
+2. Attach the [dataset](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease), enable GPU acceleration and verify the dataset path.
+3. Run the notebook cells in order.
 
-## Limitations & future research
+The notebook includes training curves, test reports and example predictions. Checkpoints are saved to `/kaggle/working/`. Dataset images and checkpoints are not bundled.
 
-| Current limitation | Next experiment |
-|---|---|
-| Single image-level split; cross-split duplicates and near-duplicates not documented | Duplicate-aware splits |
-| External field-image validation not documented | Real-world field-image evaluation |
-| Architectural contributions not isolated | Ablations of residual connections, bidirectionality and depth |
-| Computational trade-offs not established | Model size, inference latency and computational cost |
-| Pure LSTM and GRU experiments not included | Pure LSTM, GRU and vision transformer benchmarks |
+<details>
+<summary><b>Limitations and next steps</b></summary>
+
+The results establish feasibility on this dataset, not general superiority over CNNs. Evaluation uses a single image-level split; cross-split duplicates, near-duplicates and external field-image validation have not been documented. Individual architectural contributions have not been isolated.
+
+Next steps: duplicate-aware evaluation, external validation, ablation studies, model size and inference latency comparisons, and pure LSTM, GRU and vision transformer benchmarks. Pure LSTM and GRU experiments are not included in the current notebook.
+
+</details>
 
 ---
 
-<div align="center">
-
 **Author:** [Mo22afa](https://github.com/Mo22afa)
-
-</div>

@@ -33,6 +33,18 @@ A comparative study of convolutional and recurrent neural networks for classifyi
 | **CNN + LSTM** | **99.12%** | **98.57%** | **98.75%** | **98.65%** | **0.0315** |
 | Residual 8-layer BiRNN (no CNN) | 97.35% | 96.63% | 96.41% | 96.48% | 0.0985 |
 
+## Training dynamics
+
+![Training and validation accuracy and loss for all three models](assets/learning-curves.svg)
+
+| Model | Selected epoch | Validation accuracy | Validation loss |
+|---|---:|---:|---:|
+| CNN + SimpleRNN | 37 | 95.28% | 0.1718 |
+| CNN + LSTM | 24 | 99.13% | 0.0303 |
+| Residual BiRNN | 39 | 97.66% | 0.0781 |
+
+Curves use the recorded epoch-end metrics. Checkpoints are selected by validation loss. BiRNN epochs 36–37 are missing from the parsed logs and are not interpolated.
+
 ## Dataset
 
 [Plant Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease): 55,448 images, 39 classes, including healthy plants and background images.

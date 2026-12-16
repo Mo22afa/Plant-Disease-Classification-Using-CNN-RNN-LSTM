@@ -1,0 +1,42 @@
+# Plant Disease Classification Using CNN, RNN & LSTM
+
+A comparative study of convolutional and recurrent neural networks for classifying plant diseases from RGB images using TensorFlow and Keras.
+
+## Results
+
+| Model | Test accuracy | Macro precision | Macro recall | Macro F1 | Test loss |
+|---|---:|---:|---:|---:|---:|
+| CNN + SimpleRNN | 94.66% | 93.18% | 92.43% | 92.67% | 0.1824 |
+| CNN + LSTM | 99.12% | 98.57% | 98.75% | 98.65% | 0.0315 |
+| Residual 8-layer BiRNN (no CNN) | 97.35% | 96.63% | 96.41% | 96.48% | 0.0985 |
+
+## Dataset
+
+[Plant Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/mostafaabdalwhab/plant-disease): 55,448 images, 39 classes, including healthy plants and background images.
+
+Stratified split: 44,358 training, 5,545 validation and 5,545 test images. Images are resized to 128 × 128 and normalized to [0, 1].
+
+## Convolution-free architecture
+
+```mermaid
+flowchart TD
+    A["RGB image: 128 × 128 × 3"] --> B["64 patches: 16 × 16 × 3"]
+    B --> C["Dense patch embedding: 64 × 256"]
+    C --> D["8 residual bidirectional SimpleRNN blocks"]
+    D --> E["Global average + max pooling"]
+    E --> F["Dense classifier + softmax: 39 classes"]
+```
+
+The recurrent model uses bidirectional SimpleRNN layers, residual connections, layer normalization, dropout and a learned patch embedding without convolution layers.
+
+## Reproduce
+
+1. Open the notebook in Kaggle and attach the dataset linked above.
+2. Enable a GPU accelerator and verify the dataset path.
+3. Run the cells in order. Checkpoints are saved in /kaggle/working/.
+
+The original notebook includes training curves, test reports and example predictions. Dataset images and model checkpoints are not bundled.
+
+## Limitations
+
+Results are from a single image-level split. Cross-split duplicate and near-duplicate checks and external field-image validation have not been documented. Individual architectural changes have not been isolated through ablation studies. Pure LSTM and GRU experiments are not included in this notebook.

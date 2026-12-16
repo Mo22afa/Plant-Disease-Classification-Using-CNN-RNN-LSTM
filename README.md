@@ -1,16 +1,10 @@
 <div align="center">
 
-# 🌿 Plant Disease Classification
-
-**Exploring image classification beyond conventional convolutional architectures**
+![Plant Disease Classification — research overview](assets/banner.svg)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
 ![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
-
-| Best test accuracy | Convolution-free accuracy | Dataset | Classes |
-|:---:|:---:|:---:|:---:|
-| **99.12%** | **97.35%** | **55,448** | **39** |
 
 </div>
 
@@ -31,6 +25,8 @@ A comparative study of convolutional and recurrent neural networks for classifyi
 
 ## Experimental results
 
+![Comparison of held-out test accuracy and macro F1](assets/performance.svg)
+
 | Model | Test accuracy | Macro precision | Macro recall | Macro F1 | Test loss |
 |---|---:|---:|---:|---:|---:|
 | CNN + SimpleRNN | 94.66% | 93.18% | 92.43% | 92.67% | 0.1824 |
@@ -45,6 +41,11 @@ Stratified split: 44,358 training, 5,545 validation and 5,545 test images. Image
 
 ## Convolution-free architecture
 
+![Visual architecture of the residual bidirectional RNN](assets/architecture.svg)
+
+<details>
+<summary>Detailed architecture flowchart</summary>
+
 ```mermaid
 flowchart TD
     A["RGB image: 128 × 128 × 3"] --> B["64 patches: 16 × 16 × 3"]
@@ -53,6 +54,8 @@ flowchart TD
     D --> E["Global average + max pooling"]
     E --> F["Dense classifier + softmax: 39 classes"]
 ```
+
+</details>
 
 The recurrent model uses bidirectional SimpleRNN layers, residual connections, layer normalization, dropout and a learned patch embedding without convolution layers.
 
